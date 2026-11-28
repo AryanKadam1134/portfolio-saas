@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 import { useForm } from "react-hook-form";
 import { Mail, Phone, Link } from "lucide-react";

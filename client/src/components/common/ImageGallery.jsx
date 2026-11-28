@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { ChevronLeft, ChevronRight, Image, Loader, Trash2 } from "lucide-react";
 
