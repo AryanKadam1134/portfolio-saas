@@ -48,24 +48,16 @@ import UserSessions from "./pages/private/UserSessions.jsx";
 import { useAuth } from "./context/auth/useAuth";
 
 function PublicRoute() {
-  const { isServerRunning, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   // ❌ If logged in → redirect to details
-  return isServerRunning && isAuthenticated ? (
-    <Navigate to="/details" replace />
-  ) : (
-    <Outlet />
-  );
+  return isAuthenticated ? <Navigate to="/details" replace /> : <Outlet />;
 }
 
 function ProtectedRoute() {
-  const { isServerRunning, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
 
-  return isServerRunning && isAuthenticated ? (
-    <Outlet />
-  ) : (
-    <Navigate to="/signin" replace />
-  );
+  return isAuthenticated ? <Outlet /> : <Navigate to="/signin" replace />;
 }
 
 function CommonLayout() {
